@@ -59,6 +59,17 @@ button{font-family:Arial,sans-serif;cursor:pointer}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}@keyframes catbob{to{transform:translateY(-4px)}}@keyframes step{to{transform:rotate(17deg)}}@keyframes tail{to{transform:rotate(36deg)}}@keyframes float{to{transform:translateY(-150px) rotate(20deg);opacity:0}}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}@keyframes pop{50%{transform:scale(1.08)}}
 @media(max-width:520px){.card-grid{grid-template-columns:1fr 1fr}.tile{min-height:105px}.section{margin-top:40px}.wish{flex-direction:column}.wish button{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Multilingual word-lily */
+.lily-lab{max-width:720px;margin:48px auto 0}
+.lily-stage{position:relative;width:min(100%,390px);height:390px;margin:22px auto 12px;overflow:hidden;border:1px solid #f1c5d133;border-radius:22px;background:radial-gradient(ellipse at 50% 42%,#8c4e6833,transparent 68%),#160d1499;touch-action:pan-y;box-shadow:inset 0 0 45px #0b060b55}
+.lily-word{position:absolute;left:0;top:0;white-space:nowrap;font:600 7px/1.1 Arial,sans-serif;letter-spacing:.01em;color:var(--word-color,#ffe4ec);text-shadow:0 0 7px currentColor;user-select:none;-webkit-user-select:none;cursor:grab;touch-action:none;transform:translate(-50%,-50%);animation:lily-arrive .75s both;animation-delay:var(--delay,0s);transition:filter .15s}
+.lily-word:active{cursor:grabbing}.lily-word.dragging{z-index:10!important;filter:brightness(1.5) drop-shadow(0 0 5px currentColor);animation:none}
+.lily-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px auto}
+.lily-note{font:11px/1.7 Arial,sans-serif;color:#e8c6ce;max-width:470px;margin:0 auto 15px}
+@keyframes lily-arrive{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:.95;transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:430px){.lily-stage{height:360px}.lily-word{font-size:6px}}
+
 </style>
 </head>
 <body>
@@ -106,6 +117,15 @@ button{font-family:Arial,sans-serif;cursor:pointer}
     <form class="wish" id="wishForm"><input id="wishInput" maxlength="100" placeholder="My wish for this year is…" autocomplete="off"><button class="action" type="submit">SEND MY WISH ♡</button></form><div id="wishResult" aria-live="polite"></div>
   </section>
 
+
+  <section class="section lily-lab" id="wordLily">
+    <div class="eyebrow">A flower made of little words</div><h2>Every language says I love you</h2>
+    <p>Every tiny phrase makes one petal. Touch any word and move it wherever you want.</p>
+    <div class="lily-stage" id="lilyStage" aria-label="A lily flower made entirely of draggable I love you phrases"></div>
+    <div class="lily-controls"><button class="action" id="lilyReset" type="button">RESET THE LILY ♡</button><button class="action secondary" id="lilyScatter" type="button">LET THE WORDS FLOAT ✧</button></div>
+    <div class="lily-note">You can drag every little phrase with your finger or mouse. Move them around, make your own flower, then reset it whenever you like.</div>
+  </section>
+
   <section class="section">
     <div class="eyebrow">The sweetest company</div><h2>And of course… Tuwaiti</h2><p>Her tiny royal highness came to say happy birthday too.</p>
     <div class="flower-scene" aria-label="A bouquet and Tuwaiti the white cat">
@@ -130,6 +150,73 @@ gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e
 document.querySelectorAll('.answers button').forEach(b=>b.addEventListener('click',()=>{const result=document.getElementById('quizResult');if(b.dataset.answer==='yes'){result.textContent='You got it. My favorite place is wherever you are. ♡';burst(18);}else result.textContent='Not quite… try again, my love. ♡';}));
 document.getElementById('wishForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('wishInput');const value=input.value.trim();if(!value){document.getElementById('wishResult').textContent='Write your wish first, sweetheart. ♡';return;}document.getElementById('wishResult').textContent='I hope this wish finds its way to you. You deserve beautiful things. ♡';input.value='';burst(20);});
 document.getElementById('hearts').addEventListener('click',()=>burst(55));
+
+/* Build a flower silhouette from individually draggable multilingual phrases. */
+(()=>{
+ const stage=document.getElementById('lilyStage'); if(!stage)return;
+ const phrases=['I love you','Je t’aime','Te amo','Ich liebe dich','Ti amo','أحبك','أحبج','사랑해','Я тебя люблю','我爱你','Eu te amo','Seni seviyorum'];
+ const colors=['#ffe5ec','#f4b8cc','#f7d9a7','#ffffff','#e9a0bb'];
+ let original=[];
+ const W=340,H=360,cx=170,cy=145;
+ const petals=[-90,-30,30,90,150,210].map(a=>({a:a*Math.PI/180,dx:Math.cos(a*Math.PI/180),dy:Math.sin(a*Math.PI/180)}));
+ function inEllipse(x,y,ex,ey,angle,rx,ry){
+   const c=Math.cos(angle),s=Math.sin(angle),dx=x-ex,dy=y-ey;
+   const u=dx*c+dy*s,v=-dx*s+dy*c;
+   return (u*u)/(rx*rx)+(v*v)/(ry*ry)<=1;
+ }
+ function inFlower(x,y){
+   if(petals.some(p=>inEllipse(x,y,cx+p.dx*45,cy+p.dy*45,p.a,92,34)))return true;
+   if(inEllipse(x,y,170,278,0,8,78))return true;
+   if(inEllipse(x,y,126,258,-.55,62,17)||inEllipse(x,y,215,280,.48,62,17))return true;
+   return false;
+ }
+ function makePoints(count){
+   const pts=[];let tries=0;
+   while(pts.length<count&&tries<count*120){
+     tries++;const x=12+Math.random()*(W-24),y=12+Math.random()*(H-24);
+     if(inFlower(x,y))pts.push({x,y});
+   }
+   return pts;
+ }
+ function create(){
+   stage.innerHTML='';original=[];
+   const pts=makePoints(285);
+   pts.forEach((p,i)=>{
+     const el=document.createElement('span');el.className='lily-word';
+     el.textContent=phrases[i%phrases.length];
+     el.style.left=(p.x/W*100)+'%';el.style.top=(p.y/H*100)+'%';
+     el.style.setProperty('--word-color',colors[i%colors.length]);
+     el.style.setProperty('--delay',(Math.random()*.9)+'s');
+     el.style.fontSize=(5.5+Math.random()*2.1)+'px';
+     el.style.zIndex=String(Math.floor(p.y));
+     el.dataset.x=p.x/W*100;el.dataset.y=p.y/H*100;
+     stage.appendChild(el);original.push({el,x:el.style.left,y:el.style.top});
+     enableDrag(el);
+   });
+ }
+ function enableDrag(el){
+   let startX=0,startY=0,left=0,top=0,drag=false;
+   el.addEventListener('pointerdown',e=>{
+     e.preventDefault();drag=true;el.classList.add('dragging');el.setPointerCapture(e.pointerId);
+     const r=stage.getBoundingClientRect(),b=el.getBoundingClientRect();
+     startX=e.clientX;startY=e.clientY;
+     left=(b.left+b.width/2-r.left)/r.width*100;top=(b.top+b.height/2-r.top)/r.height*100;
+   });
+   el.addEventListener('pointermove',e=>{
+     if(!drag)return;const r=stage.getBoundingClientRect();
+     el.style.left=Math.max(-8,Math.min(108,left+(e.clientX-startX)/r.width*100))+'%';
+     el.style.top=Math.max(-8,Math.min(108,top+(e.clientY-startY)/r.height*100))+'%';
+   });
+   const stop=()=>{drag=false;el.classList.remove('dragging')};
+   el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);
+ }
+ document.getElementById('lilyReset').addEventListener('click',()=>{original.forEach(o=>{o.el.style.left=o.x;o.el.style.top=o.y});});
+ document.getElementById('lilyScatter').addEventListener('click',()=>{
+   original.forEach(o=>{o.el.style.left=(4+Math.random()*92)+'%';o.el.style.top=(4+Math.random()*92)+'%';});
+ });
+ create();
+})();
+
 function burst(n){const symbols=['♡','♥','✧','✦'];for(let i=0;i<n;i++){const el=document.createElement('span');el.className='heart';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=(Math.random()*100)+'vw';el.style.top=(45+Math.random()*45)+'vh';el.style.color=['#ffd5df','#f3b2c2','#fff0cf'][Math.floor(Math.random()*3)];el.style.animationDuration=(1.5+Math.random()*1.5)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),3200);}if(n>30){for(let i=0;i<45;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.top='-15px';c.style.background=['#f5c4d0','#f7dfb5','#fff1f4','#bd7890'][i%4];c.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3500);}}}
 </script>
 </body></html>
