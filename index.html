@@ -60,28 +60,20 @@ button{font-family:Arial,sans-serif;cursor:pointer}
 @media(max-width:520px){.card-grid{grid-template-columns:1fr 1fr}.tile{min-height:105px}.section{margin-top:40px}.wish{flex-direction:column}.wish button{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
-/* Multilingual word-lily */
+/* Word-built 3D lily: every visible part is made from text */
 .lily-lab{max-width:720px;margin:48px auto 0}
-.lily-stage{position:relative;isolation:isolate;width:min(100%,460px);height:460px;margin:26px auto 14px;overflow:hidden;border:1px solid #f7c5d455;border-radius:30px;background:radial-gradient(ellipse at 50% 37%,#f5a6c51c,transparent 55%),radial-gradient(ellipse at 50% 80%,#3b77502b,transparent 42%),linear-gradient(145deg,#24101f,#100a14 72%);touch-action:pan-y;box-shadow:inset 0 0 65px #050307aa,0 18px 45px #05030766}
-.lily-stage{transform-style:preserve-3d;animation:lily-whole-float 6.5s ease-in-out infinite;will-change:transform}
-.lily-word{pointer-events:none;cursor:default}
+.lily-stage{position:relative;isolation:isolate;width:min(100%,460px);height:460px;margin:26px auto 14px;overflow:hidden;border:1px solid #f7c5d455;border-radius:30px;background:radial-gradient(ellipse at 50% 42%,#f4a9c51b,transparent 55%),linear-gradient(145deg,#24101f,#100a14 72%);touch-action:pan-y;box-shadow:inset 0 0 65px #050307aa,0 18px 45px #05030766;transform-style:preserve-3d;animation:lily-whole-float 6.5s ease-in-out infinite;will-change:transform}
+.lily-word{position:absolute;white-space:nowrap;font:700 6px/1 Arial,sans-serif;letter-spacing:.025em;color:var(--word-color);user-select:none;-webkit-user-select:none;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--tilt,0deg));transform-origin:center;text-shadow:1px 1px 0 #6f2949,2px 2px 0 #4c1d38,3px 3px 2px #170812,0 0 5px currentColor;filter:drop-shadow(0 2px 2px #08040a);opacity:.96}
+.lily-word.petal-light{font-weight:800;text-shadow:1px 1px 0 #a64c70,2px 2px 0 #73314f,3px 3px 3px #170812,0 0 7px #f6b4d288}
+.lily-word.petal-edge{font-weight:900;text-shadow:1px 1px 0 #6e294b,2px 2px 0 #4a1a35,3px 3px 3px #12070d}
+.lily-word.leaf-word{color:#a9cf91;text-shadow:1px 1px 0 #355b3c,2px 2px 0 #1d3b2a,3px 3px 3px #080e09}
+.lily-word.stamen-word{color:#ffe4a8;text-shadow:1px 1px 0 #a66a37,2px 2px 0 #704126,3px 3px 3px #160b08}
 .lily-stage.lily-dance{animation:lily-whole-dance 2.8s ease-in-out}
-@keyframes lily-whole-float{0%,100%{transform:perspective(900px) translateY(0) rotateX(1deg) rotateZ(-1deg) scale(1)}50%{transform:perspective(900px) translateY(-10px) rotateX(-3deg) rotateZ(1.5deg) scale(1.018)}}
-@keyframes lily-whole-dance{0%,100%{transform:perspective(900px) translateY(0) rotateX(0) rotateZ(0) scale(1)}20%{transform:perspective(900px) translateY(-15px) rotateX(-7deg) rotateZ(-4deg) scale(1.04)}45%{transform:perspective(900px) translateY(-4px) rotateX(5deg) rotateZ(4deg) scale(1.02)}70%{transform:perspective(900px) translateY(-12px) rotateX(-3deg) rotateZ(-2deg) scale(1.035)}}
-.lily-stage:before{content:"";position:absolute;inset:3% 2% 4%;z-index:0;pointer-events:none;background:
-radial-gradient(ellipse 18% 29% at 50% 28%,#fff5f8 0%,#f6b9d1 24%,#c96b96 58%,#71334f 78%,transparent 80%),
-radial-gradient(ellipse 18% 29% at 29% 38%,#fff0f5 0%,#ed9fbe 35%,#a94e78 72%,transparent 75%),
-radial-gradient(ellipse 18% 29% at 71% 38%,#ffe8f0 0%,#e58eaf 35%,#873e61 72%,transparent 75%),
-radial-gradient(ellipse 17% 28% at 39% 20%,#ffeef4 0%,#e9a2bd 35%,#9a496e 72%,transparent 75%),
-radial-gradient(ellipse 17% 28% at 61% 20%,#ffeaf2 0%,#df91b0 35%,#8e4267 72%,transparent 75%);
-filter:drop-shadow(0 12px 14px #05020799);opacity:.46}
-.lily-stage:after{content:"";position:absolute;z-index:0;pointer-events:none;left:49%;top:61%;width:3.5%;height:34%;border-radius:100%;transform:rotate(2deg);background:linear-gradient(90deg,#315b3b,#a5c58b 48%,#24472f);box-shadow:-68px -4px 0 -1px #6f9a68,-68px -4px 12px -3px #8ebd7c,68px 15px 0 -1px #4f8058,68px 15px 12px -3px #83ad72;opacity:.72}
-.lily-word{position:absolute;left:0;top:0;white-space:nowrap;font:700 8.5px/1.1 Arial,sans-serif;letter-spacing:.015em;color:var(--word-color,#ffe4ec);text-shadow:0 1px 2px #180812,0 0 5px currentColor,0 0 10px #f6b4d288;user-select:none;-webkit-user-select:none;cursor:grab;touch-action:none;transform:translate(-50%,-50%);animation:lily-arrive .75s both;animation-delay:var(--delay,0s);transition:filter .15s}
-.lily-word:active{cursor:grabbing}.lily-word.dragging{z-index:999!important;filter:brightness(1.7) drop-shadow(0 0 8px currentColor);animation:none}
+@keyframes lily-whole-float{0%,100%{transform:perspective(1000px) translateY(0) rotateX(1deg) rotateY(-2deg) rotateZ(-1deg) scale(1)}50%{transform:perspective(1000px) translateY(-10px) rotateX(-5deg) rotateY(4deg) rotateZ(1.5deg) scale(1.018)}}
+@keyframes lily-whole-dance{0%,100%{transform:perspective(1000px) translateY(0) rotateX(0) rotateY(0) rotateZ(0) scale(1)}20%{transform:perspective(1000px) translateY(-15px) rotateX(-9deg) rotateY(7deg) rotateZ(-4deg) scale(1.04)}45%{transform:perspective(1000px) translateY(-4px) rotateX(6deg) rotateY(-5deg) rotateZ(4deg) scale(1.02)}70%{transform:perspective(1000px) translateY(-12px) rotateX(-4deg) rotateY(4deg) rotateZ(-2deg) scale(1.035)}}
 .lily-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px auto}
 .lily-note{font:11px/1.7 Arial,sans-serif;color:#e8c6ce;max-width:470px;margin:0 auto 15px}
-@keyframes lily-arrive{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@media(max-width:430px){.lily-stage{height:min(100vw,430px)}.lily-word{font-size:7.2px}}
+@media(max-width:430px){.lily-stage{height:min(100vw,430px)}.lily-word{font-size:5.1px}}
 
 </style>
 </head>
@@ -133,10 +125,10 @@ filter:drop-shadow(0 12px 14px #05020799);opacity:.46}
 
   <section class="section lily-lab" id="wordLily">
     <div class="eyebrow">A flower made of little words</div><h2>Every language says I love you</h2>
-    <p>Every tiny phrase makes one petal. Touch any word and move it wherever you want.</p>
-    <div class="lily-stage" id="lilyStage" aria-label="A lily flower made entirely of draggable I love you phrases"></div>
+    <p>A three-dimensional lily sculpted entirely from tiny words of love.</p>
+    <div class="lily-stage" id="lilyStage" aria-label="A three-dimensional lily formed entirely from words"></div>
     <div class="lily-controls"><button class="action" id="lilyReset" type="button">GENTLE FLOWER ♡</button><button class="action secondary" id="lilyScatter" type="button">MAKE THE FLOWER DANCE ✧</button></div>
-    <div class="lily-note">You can drag every little phrase with your finger or mouse. Move them around, make your own flower, then reset it whenever you like.</div>
+    <div class="lily-note">Every petal, edge, stamen, leaf and stem is built only from tiny multilingual words. The whole flower moves as one sculpture.</div>
   </section>
 
   <section class="section">
@@ -164,44 +156,70 @@ document.querySelectorAll('.answers button').forEach(b=>b.addEventListener('clic
 document.getElementById('wishForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('wishInput');const value=input.value.trim();if(!value){document.getElementById('wishResult').textContent='Write your wish first, sweetheart. ♡';return;}document.getElementById('wishResult').textContent='I hope this wish finds its way to you. You deserve beautiful things. ♡';input.value='';burst(20);});
 document.getElementById('hearts').addEventListener('click',()=>burst(55));
 
-/* Build the word lily as one complete, gently animated artwork. */
+/* Build every part of the lily from tiny, angled words only. */
 (()=>{
  const stage=document.getElementById('lilyStage'); if(!stage)return;
  const phrases=['I love you','Je t’aime','Te amo','Ich liebe dich','Ti amo','أحبك','أحبج','사랑해','Я тебя люблю','我爱你','Eu te amo','Seni seviyorum'];
- const colors=['#ffe5ec','#f4b8cc','#f7d9a7','#ffffff','#e9a0bb'];
- const W=340,H=360,cx=170,cy=145;
- const petals=[-90,-30,30,90,150,210].map(a=>({a:a*Math.PI/180,dx:Math.cos(a*Math.PI/180),dy:Math.sin(a*Math.PI/180)}));
- function inEllipse(x,y,ex,ey,angle,rx,ry){
-   const c=Math.cos(angle),s=Math.sin(angle),dx=x-ex,dy=y-ey;
-   const u=dx*c+dy*s,v=-dx*s+dy*c;
-   return (u*u)/(rx*rx)+(v*v)/(ry*ry)<=1;
- }
- function inFlower(x,y){
-   if(petals.some(p=>inEllipse(x,y,cx+p.dx*45,cy+p.dy*45,p.a,92,34)))return true;
-   if(inEllipse(x,y,170,278,0,8,78))return true;
-   return inEllipse(x,y,126,258,-.55,62,17)||inEllipse(x,y,215,280,.48,62,17);
- }
- const pts=[];let tries=0;
- while(pts.length<285&&tries<35000){
-   tries++;const x=12+Math.random()*(W-24),y=12+Math.random()*(H-24);
-   if(inFlower(x,y))pts.push({x,y});
- }
- pts.forEach((p,i)=>{
-   const el=document.createElement('span');el.className='lily-word';
+ const W=360,H=360,cx=180,cy=142;
+ const petals=[-90,-30,30,90,150,210].map((deg,i)=>({a:deg*Math.PI/180,dx:Math.cos(deg*Math.PI/180),dy:Math.sin(deg*Math.PI/180),i}));
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ const inside=(x,y,ex,ey,a,rx,ry)=>{const c=Math.cos(a),s=Math.sin(a),dx=x-ex,dy=y-ey,u=dx*c+dy*s,v=-dx*s+dy*c;return u*u/(rx*rx)+v*v/(ry*ry)<=1};
+ const addWord=(x,y,angle,kind,i)=>{
+   const el=document.createElement('span');el.className='lily-word '+kind;
    el.textContent=phrases[i%phrases.length];
-   el.style.left=(p.x/W*100)+'%';el.style.top=(p.y/H*100)+'%';
-   el.style.setProperty('--word-color',colors[i%colors.length]);
-   el.style.setProperty('--delay',(Math.random()*.9)+'s');
-   el.style.fontSize=(6.2+Math.random()*2.2)+'px';
-   el.style.zIndex=String(Math.floor(p.y));
+   el.style.left=(x/W*100)+'%';el.style.top=(y/H*100)+'%';
+   el.style.setProperty('--tilt',(angle*180/Math.PI+rand(-.13,.13)*57)+'deg');
+   const palette=kind==='leaf-word'?['#a8cf91','#83b878','#c1d99d']:kind==='stamen-word'?['#ffe8a9','#f8cf78','#fff2c8']:kind==='petal-edge'?['#e889ad','#d66f9b','#f4a9c1']:['#fff0f5','#f8cddd','#f2abc5','#e98fb2'];
+   el.style.setProperty('--word-color',palette[i%palette.length]);
+   el.style.fontSize=rand(4.8,6.4)+'px';
+   el.style.zIndex=String(Math.round(y));
    stage.appendChild(el);
+ };
+ let n=0;
+ // Six long, tapered lily petals, with denser word contours defining their rims.
+ petals.forEach((p,pi)=>{
+   const ex=cx+p.dx*48,ey=cy+p.dy*48;
+   let tries=0,added=0;
+   while(added<44&&tries<12000){
+     tries++;const u=rand(-1,1),v=rand(-1,1);
+     if(u*u+v*v>1)continue;
+     const x=ex+p.dx*u*103-p.dy*v*37;
+     const y=ey+p.dy*u*103+p.dx*v*37;
+     if(x<10||x>W-10||y<10||y>H-10)continue;
+     const edge=Math.abs(u)>.79||Math.abs(v)>.82;
+     addWord(x,y,p.a+(Math.random()-.5)*.18,edge?'petal-edge':(added%4===0?'petal-light':''),n++);
+     added++;
+   }
+   // Fine inner vein, also made of text, following the petal axis.
+   for(let k=0;k<9;k++){
+     const t=-.28+k*.07;
+     addWord(ex+p.dx*t*105,ey+p.dy*t*105,p.a,'petal-light',n++);
+   }
  });
- document.getElementById('lilyReset').addEventListener('click',()=>{
-   stage.classList.remove('lily-dance');void stage.offsetWidth;
+ // Three golden word stamens at the flower's heart.
+ for(let k=0;k<15;k++){
+   const a=-Math.PI/2+k*.22,r=rand(7,30);
+   addWord(cx+Math.cos(a)*r,cy+Math.sin(a)*r,a,'stamen-word',n++);
+ }
+ // Curved stem made from short words, not a drawn line.
+ for(let k=0;k<29;k++){
+   const t=k/28,y=cy+48+t*145,x=cx+Math.sin(t*1.2)*8;
+   addWord(x+rand(-2,2),y,Math.PI/2+rand(-.1,.1),'leaf-word',n++);
+ }
+ // Two pointed leaves, filled and outlined with words.
+ [[-1,0.58],[1,0.78]].forEach(([side,base],li)=>{
+   const angle=side<0?-0.58:0.42,ex=cx+side*40,ey=cy+130+(li*20);
+   let tries=0,added=0;
+   while(added<24&&tries<5000){
+     tries++;const u=rand(-1,1),v=rand(-1,1);
+     if(u*u+v*v>1)continue;
+     const x=ex+Math.cos(angle)*u*63-Math.sin(angle)*v*17;
+     const y=ey+Math.sin(angle)*u*63+Math.cos(angle)*v*17;
+     addWord(x,y,angle,'leaf-word',n++);added++;
+   }
  });
- document.getElementById('lilyScatter').addEventListener('click',()=>{
-   stage.classList.remove('lily-dance');void stage.offsetWidth;stage.classList.add('lily-dance');
- });
+ document.getElementById('lilyReset').addEventListener('click',()=>{stage.classList.remove('lily-dance');void stage.offsetWidth;});
+ document.getElementById('lilyScatter').addEventListener('click',()=>{stage.classList.remove('lily-dance');void stage.offsetWidth;stage.classList.add('lily-dance');});
 })();
 function burst(n){const symbols=['♡','♥','✧','✦'];for(let i=0;i<n;i++){const el=document.createElement('span');el.className='heart';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=(Math.random()*100)+'vw';el.style.top=(45+Math.random()*45)+'vh';el.style.color=['#ffd5df','#f3b2c2','#fff0cf'][Math.floor(Math.random()*3)];el.style.animationDuration=(1.5+Math.random()*1.5)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),3200);}if(n>30){for(let i=0;i<45;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.top='-15px';c.style.background=['#f5c4d0','#f7dfb5','#fff1f4','#bd7890'][i%4];c.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3500);}}}
 </script>
