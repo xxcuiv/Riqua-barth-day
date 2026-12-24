@@ -64,11 +64,12 @@ button{font-family:Arial,sans-serif;cursor:pointer}
 .lily-lab{max-width:720px;margin:48px auto 0}
 .lily-stage{position:relative;isolation:isolate;width:min(100%,460px);height:460px;margin:26px auto 14px;overflow:hidden;border:1px solid #f7c5d455;border-radius:30px;background:radial-gradient(ellipse at 50% 37%,#f5a6c51c,transparent 55%),radial-gradient(ellipse at 50% 80%,#3b77502b,transparent 42%),linear-gradient(145deg,#24101f,#100a14 72%);touch-action:pan-y;box-shadow:inset 0 0 65px #050307aa,0 18px 45px #05030766}
 .lily-stage:before{content:"";position:absolute;inset:3% 2% 4%;z-index:0;pointer-events:none;background:
-radial-gradient(ellipse 17% 29% at 50% 26%,#fff0f5 0%,#f6b9d1 24%,#c96b96 58%,#71334f 78%,transparent 80%),
-radial-gradient(ellipse 17% 29% at 50% 26%,#fff1f6 0%,#ed9fbe 35%,#a94e78 72%,transparent 75%),
-radial-gradient(ellipse 17% 29% at 50% 26%,#ffe8f0 0%,#e58eaf 35%,#873e61 72%,transparent 75%),
-radial-gradient(ellipse 17% 29% at 50% 26%,#ffeef4 0%,#e9a2bd 35%,#9a496e 72%,transparent 75%);
-background-size:100% 100%;filter:drop-shadow(0 12px 14px #05020799);opacity:.34}
+radial-gradient(ellipse 18% 29% at 50% 28%,#fff5f8 0%,#f6b9d1 24%,#c96b96 58%,#71334f 78%,transparent 80%),
+radial-gradient(ellipse 18% 29% at 29% 38%,#fff0f5 0%,#ed9fbe 35%,#a94e78 72%,transparent 75%),
+radial-gradient(ellipse 18% 29% at 71% 38%,#ffe8f0 0%,#e58eaf 35%,#873e61 72%,transparent 75%),
+radial-gradient(ellipse 17% 28% at 39% 20%,#ffeef4 0%,#e9a2bd 35%,#9a496e 72%,transparent 75%),
+radial-gradient(ellipse 17% 28% at 61% 20%,#ffeaf2 0%,#df91b0 35%,#8e4267 72%,transparent 75%);
+filter:drop-shadow(0 12px 14px #05020799);opacity:.46}
 .lily-stage:after{content:"";position:absolute;z-index:0;pointer-events:none;left:49%;top:61%;width:3.5%;height:34%;border-radius:100%;transform:rotate(2deg);background:linear-gradient(90deg,#315b3b,#a5c58b 48%,#24472f);box-shadow:-68px -4px 0 -1px #6f9a68,-68px -4px 12px -3px #8ebd7c,68px 15px 0 -1px #4f8058,68px 15px 12px -3px #83ad72;opacity:.72}
 .lily-word{position:absolute;left:0;top:0;white-space:nowrap;font:700 8.5px/1.1 Arial,sans-serif;letter-spacing:.015em;color:var(--word-color,#ffe4ec);text-shadow:0 1px 2px #180812,0 0 5px currentColor,0 0 10px #f6b4d288;user-select:none;-webkit-user-select:none;cursor:grab;touch-action:none;transform:translate(-50%,-50%);animation:lily-arrive .75s both;animation-delay:var(--delay,0s);transition:filter .15s}
 .lily-word:active{cursor:grabbing}.lily-word.dragging{z-index:999!important;filter:brightness(1.7) drop-shadow(0 0 8px currentColor);animation:none}
